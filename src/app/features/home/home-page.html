@@ -1,0 +1,76 @@
+@if (!hid.supported) {
+  <app-header [showName]="false" />
+  <main class="welcome">
+    <h1>OPEN-MOUSE</h1>
+    <p class="lead">
+      Este navegador não tem WebHID. Use Chrome, Edge ou Brave. Firefox e Safari não permitem falar
+      com dispositivos HID, então não há como contornar isso numa página web.
+    </p>
+  </main>
+} @else if (hid.ready() && hid.mice().length === 0) {
+  <app-header [showName]="false" />
+  <main class="welcome">
+    <h1>OPEN-MOUSE</h1>
+    <p class="lead">Configure seu mouse direto no navegador, sem instalar nada.</p>
+
+    <button type="button" class="add-big" (click)="connect()" aria-describedby="add-caption">
+      <app-icon name="plus" [size]="64" />
+      <span class="sr-only">Conectar um mouse</span>
+    </button>
+    <p id="add-caption" class="caption">Conectar um mouse</p>
+
+    <p class="fine">Funciona offline. Nada sai deste computador.</p>
+  </main>
+} @else if (hid.ready()) {
+  <div class="devices">
+    <app-header />
+
+    <main>
+      <div class="title">
+        <h1>Dispositivos</h1>
+        <p>
+          {{ hid.mice().length }}
+          {{ hid.mice().length === 1 ? 'mouse conectado' : 'mouses conectados' }}
+        </p>
+      </div>
+
+      <ul class="grid">
+        @for (m of hid.mice(); track m.id) {
+          <li>
+            <a class="tile" [routerLink]="['/mouse', m.id]">
+              <span class="tile-top">
+                <span class="conn" [title]="connectionLabel[m.model.connection]">
+                  <app-icon [name]="connectionIcon[m.model.connection]" [size]="16" />
+                  <span class="sr-only">{{ connectionLabel[m.model.connection] }}</span>
+                </span>
+                @if (battery(m.id); as b) {
+                  <span class="battery">
+                    <app-icon name="battery" [size]="18" />
+                    {{ b }}
+                  </span>
+                }
+              </span>
+              <app-device-image
+                class="art"
+                [depot]="m.model.imageDepot"
+                [alt]="m.model.brand + ' ' + m.model.name"
+              >
+                <ng-template><app-mouse-silhouette class="sketch" /></ng-template>
+              </app-device-image>
+              <span class="tile-name">
+                <strong>{{ m.model.name }}</strong>
+                <small>{{ m.model.brand }}</small>
+              </span>
+            </a>
+          </li>
+        }
+        <li>
+          <button type="button" class="tile tile-add" (click)="connect()">
+            <app-icon name="plus" [size]="36" />
+            <span>Adicionar outro mouse</span>
+          </button>
+        </li>
+      </ul>
+    </main>
+  </div>
+}

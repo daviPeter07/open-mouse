@@ -1,0 +1,136 @@
+<app-header />
+
+<main class="config">
+  <a class="back" routerLink="/">
+    <span class="back-icon" aria-hidden="true"><app-icon name="back" [size]="18" /></span>
+    Início
+  </a>
+
+  @if (store.selected(); as mouse) {
+    <section class="hero">
+      <div class="photo-wrap">
+        <app-device-image
+          class="photo"
+          [depot]="mouse.model.imageDepot"
+          [view]="view()"
+          [alt]="mouse.model.brand + ' ' + mouse.model.name"
+        >
+          <ng-template>
+            <app-mouse-viewer
+              class="generic"
+              [highlight]="part()"
+              [thumbWheel]="hasThumbWheel()"
+              [label]="'Imagem do ' + mouse.model.name"
+            />
+          </ng-template>
+        </app-device-image>
+        @if (markers(); as m) {
+          <div class="markers" [style.aspect-ratio]="m.aspect">
+            @for (mk of m.markers; track mk.buttonId) {
+              <button
+                type="button"
+                class="marker"
+                [class.hot]="hovered() === mk.buttonId"
+                [style.left.%]="mk.x"
+                [style.top.%]="mk.y"
+                [attr.aria-label]="'Botão ' + mk.number + ': ' + mk.name"
+                (mouseenter)="hovered.set(mk.buttonId)"
+                (mouseleave)="hovered.set(null)"
+                (click)="focusButton(mk.buttonId)"
+              >
+                {{ mk.number }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="identity">
+        <p class="brand">{{ mouse.model.brand }}</p>
+        <h1>{{ mouse.model.name }}</h1>
+        <ul class="chips">
+          <li>
+            <app-icon [name]="connectionIcon[mouse.model.connection]" [size]="16" />
+            {{ connectionLabel[mouse.model.connection] }}
+          </li>
+          @if (battery(); as b) {
+            <li>
+              <app-icon name="battery" [size]="18" />
+              {{ b }}
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    @if (state()?.status === 'loading') {
+      <div class="loading"><app-spinner label="Lendo o mouse…" /></div>
+    } @else if (state()?.status === 'error') {
+      <div class="message">
+        <p>Não consegui ler este mouse. Desconecte e conecte de novo, ou tente outra vez.</p>
+        <button type="button" (click)="session.reload()">Tentar de novo</button>
+      </div>
+    } @else if (store.nav().length === 0) {
+      <div class="message">
+        <p>
+          Este mouse já é reconhecido, mas ainda não dá para configurá-lo pelo navegador. O suporte
+          vai chegar numa próxima versão.
+        </p>
+      </div>
+    } @else {
+      <nav class="tabs" role="tablist" aria-label="Configurações do mouse">
+        @for (s of store.nav(); track s.id) {
+          <button
+            type="button"
+            role="tab"
+            [id]="'tab-' + s.id"
+            [attr.aria-selected]="store.page() === s.id"
+            aria-controls="settings-panel"
+            (click)="store.go(s.id)"
+          >
+            {{ s.label }}
+          </button>
+        }
+      </nav>
+
+      <section
+        id="settings-panel"
+        class="panel"
+        role="tabpanel"
+        [attr.aria-labelledby]="'tab-' + store.page()"
+      >
+        @if (numbered().length) {
+          <app-button-list
+            [buttons]="numbered()"
+            [hovered]="hovered()"
+            [remapping]="state()?.remapping"
+            [failed]="state()?.remapFailed"
+            (hover)="hovered.set($event)"
+            (remap)="remap($event)"
+          />
+        }
+
+        <ul class="rows">
+          @for (c of items(); track c.id) {
+            <li>
+              <app-setting-row
+                [info]="c"
+                [setting]="settingOf(c.id)"
+                [saving]="!!state()?.saving?.[c.id]"
+                [error]="state()?.failed?.[c.id]"
+                [levels]="levelsFor(c.id)"
+                (changed)="session.write(c.id, $event)"
+                (levelsChange)="saveLevels(c.id, $event)"
+              />
+            </li>
+          }
+        </ul>
+
+        <p class="note">
+          As mudanças vão direto para o mouse. Se ele voltar ao padrão ao ser desligado, o
+          open-mouse reaplica suas escolhas quando ele reconectar com o app aberto.
+        </p>
+      </section>
+    }
+  }
+</main>

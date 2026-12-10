@@ -1,0 +1,84 @@
+<div class="stages">
+  <div class="scale" aria-hidden="true">
+    <span class="limit">
+      <strong>{{ setting().max }}</strong>
+      <small>máx.</small>
+    </span>
+    <span class="limit">
+      <strong>{{ setting().min }}</strong>
+      <small>mín.</small>
+    </span>
+  </div>
+
+  <div class="levels" role="radiogroup" [attr.aria-labelledby]="labelledBy()">
+    @for (value of draft(); track $index) {
+      <div class="column">
+        <div class="level" [class.on]="isActive($index)">
+          <button
+            type="button"
+            class="remove"
+            [attr.aria-label]="'Remover nível de ' + value + ' ' + (setting().unit ?? '')"
+            [disabled]="locked() || isActive($index)"
+            (click)="remove($index)"
+          >
+            ×
+          </button>
+          <input
+            type="range"
+            [min]="setting().min"
+            [max]="setting().max"
+            [step]="setting().step"
+            [value]="value"
+            [disabled]="locked()"
+            [attr.aria-label]="'Ajustar nível ' + ($index + 1)"
+            [attr.aria-valuetext]="value + ' ' + (setting().unit ?? '')"
+            (input)="slide($index, $event)"
+            (change)="commit($index)"
+          />
+          <label class="value">
+            <input
+              type="number"
+              inputmode="numeric"
+              [min]="setting().min"
+              [max]="setting().max"
+              [step]="setting().step"
+              [value]="value"
+              [disabled]="locked()"
+              [attr.aria-label]="'Valor do nível ' + ($index + 1) + ' em ' + (setting().unit ?? '')"
+              (change)="type($index, $event)"
+              (keydown.enter)="blur($event)"
+            />
+            <small>{{ setting().unit }}</small>
+          </label>
+        </div>
+
+        <label class="pick">
+          <input
+            type="radio"
+            [name]="'level-' + (labelledBy() ?? 'picker')"
+            [checked]="isActive($index)"
+            [disabled]="locked()"
+            (change)="pick($index)"
+          />
+          <span class="sr-only">Usar {{ value }} {{ setting().unit }}</span>
+        </label>
+      </div>
+    }
+
+    @if (draft().length < max) {
+      <div class="column">
+        <button
+          type="button"
+          class="add"
+          aria-label="Adicionar nível"
+          [disabled]="locked()"
+          (click)="add()"
+        >
+          <app-icon name="plus" [size]="18" />
+        </button>
+        <!-- Ocupa o lugar do rádio, para o + ter a mesma altura dos cards -->
+        <span class="pick" aria-hidden="true"></span>
+      </div>
+    }
+  </div>
+</div>

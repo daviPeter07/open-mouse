@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.buttons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  transition: background 0.15s;
+}
+li + li {
+  border-top: 1px solid var(--line);
+}
+li.hot {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.badge.empty {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+label {
+  font-weight: 650;
+}
+.error {
+  color: #e5484d;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+
+.slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+}
+.saving {
+  --spinner-size: 18px;
+}
+
+select {
+  width: 19.5rem;
+  padding: 0.5rem 2.2rem 0.5rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+}
+select:hover:not(:disabled) {
+  border-color: var(--ink-2);
+}
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+select:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.fixed {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+}
+
+@media (max-width: 640px) {
+  li {
+    flex-wrap: wrap;
+  }
+  select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li {
+    transition: none;
+  }
+}

@@ -1,0 +1,76 @@
+<div class="text">
+  <h3 [id]="'label-' + info().id">{{ label() }}</h3>
+  <p>{{ info().description }}</p>
+  @if (error()) {
+    <p class="error" role="alert">O mouse recusou a mudança. Tente de novo.</p>
+  }
+</div>
+
+<div class="control">
+  @if (saving()) {
+    <app-spinner class="saving" />
+  }
+
+  @if (range(); as r) {
+    @if (r.levels && levels(); as list) {
+      <app-level-picker
+        [setting]="r"
+        [levels]="list"
+        [locked]="!r.writable"
+        [saving]="saving()"
+        [labelledBy]="'label-' + info().id"
+        (picked)="changed.emit($event)"
+        (levelsChange)="levelsChange.emit($event)"
+      />
+    } @else {
+      <div class="range">
+        <input
+          type="range"
+          [disabled]="locked()"
+          [min]="r.min"
+          [max]="r.max"
+          [step]="r.step"
+          [value]="draft()"
+          [attr.aria-labelledby]="'label-' + info().id"
+          [attr.aria-valuetext]="draft() + ' ' + (r.unit ?? '')"
+          (input)="slide($event)"
+          (change)="commitRange()"
+        />
+        <output>{{ draft() }} {{ r.unit }}</output>
+      </div>
+    }
+  } @else if (toggle(); as t) {
+    <button
+      type="button"
+      class="switch"
+      role="switch"
+      [class.on]="t.value"
+      [disabled]="locked()"
+      [attr.aria-checked]="t.value"
+      [attr.aria-labelledby]="'label-' + info().id"
+      (click)="flip()"
+    >
+      <span class="knob"></span>
+    </button>
+    <span class="state">{{ t.value ? 'Ligado' : 'Desligado' }}</span>
+  } @else if (choice(); as c) {
+    <div class="segmented" role="radiogroup" [attr.aria-labelledby]="'label-' + info().id">
+      @for (o of c.options; track o.value) {
+        <button
+          type="button"
+          role="radio"
+          [class.on]="o.value === c.value"
+          [disabled]="locked()"
+          [attr.aria-checked]="o.value === c.value"
+          (click)="pick(o.value)"
+        >
+          {{ o.label }}
+        </button>
+      }
+    </div>
+  } @else if (text(); as value) {
+    <strong class="value">{{ value }}</strong>
+  } @else {
+    <span class="soon">Em breve</span>
+  }
+</div>

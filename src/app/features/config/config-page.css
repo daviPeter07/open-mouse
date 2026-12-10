@@ -1,0 +1,236 @@
+:host {
+  display: block;
+}
+
+.config {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+
+/* Voltar */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.back-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+.back:hover {
+  border-color: var(--accent);
+}
+.back:hover .back-icon {
+  transform: translateX(-3px);
+}
+
+/* Mouse no topo */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(200px, 380px) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 1.25rem 0 1.75rem;
+}
+.photo-wrap {
+  position: relative;
+}
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Marcadores dos botões: uma camada com a proporção da foto, centralizada sobre ela */
+.markers {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s;
+}
+.marker:hover,
+.marker.hot {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+.generic {
+  width: 100%;
+}
+.brand {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+h1 {
+  margin: 0.1rem 0 0;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 780;
+  font-stretch: 85%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+/* Abas */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  flex: none;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.tabs button[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Conteúdo da aba */
+.panel {
+  padding-top: 1.5rem;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+}
+app-button-list + .rows {
+  margin-top: 1rem;
+}
+.rows:empty {
+  display: none;
+}
+.rows > li + li {
+  border-top: 1px solid var(--line);
+}
+.panel h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.note {
+  margin: 1.25rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 30vh;
+}
+.message {
+  max-width: 36rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.message p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.message button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .photo {
+    max-width: 260px;
+  }
+  .chips {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back:hover .back-icon {
+    transform: none;
+  }
+  .marker {
+    transition: none;
+  }
+}

@@ -1,0 +1,74 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/geist-mono';
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --paper: #e3e7eb;
+  --surface: #f6f7f9;
+  --surface-2: #eceff3;
+  --ink: #161a22;
+  --ink-2: #4a5262;
+  --line: #cbd1d9;
+  --accent: #2f3bff;
+  --ok: #0e6b4c;
+  --warn: #8f4a07;
+  /* Painel de tráfego: escuro nos dois temas, como um instrumento. */
+  --readout: #161a22;
+
+  --device: #3a3f4a;
+  --device-edge: #1b1e25;
+
+  --pet-fur: #ffc23d;
+  --pet-ear: #ff5c8a;
+  --pet-nose: #ff3d6e;
+  --pet-line: #2b1d5c;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #121419;
+  --surface: #1a1d24;
+  --surface-2: #232731;
+  --ink: #e8ebf1;
+  --ink-2: #99a1b2;
+  --line: #2b303b;
+  --accent: #5b7cff;
+  --ok: #4fd1a0;
+  --warn: #f0a35e;
+  --readout: #0c0e12;
+
+  --device: #4a505c;
+  --device-edge: #121419;
+
+  --pet-fur: #ffc23d;
+  --pet-ear: #ff5c8a;
+  --pet-nose: #ff3d6e;
+  --pet-line: #2b1d5c;
+}
+
+:root {
+  --header-height: 64px;
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

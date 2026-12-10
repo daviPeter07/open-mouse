@@ -1,0 +1,43 @@
+<ul class="buttons">
+  @for (b of buttons(); track b.id) {
+    <li
+      [class.hot]="hovered() === b.id"
+      (mouseenter)="hover.emit(b.id)"
+      (mouseleave)="hover.emit(null)"
+    >
+      <span class="badge" [class.empty]="!b.number" aria-hidden="true">{{ b.number }}</span>
+
+      <div class="name">
+        <label [for]="'button-' + b.id">{{ b.name }}</label>
+        @if (failed()?.[b.id]) {
+          <span class="error" role="alert">O mouse recusou a troca. Tente de novo.</span>
+        }
+      </div>
+
+      <!-- Espaço fixo: o indicador aparecer não empurra o seletor -->
+      <span class="slot">
+        @if (remapping()?.[b.id]) {
+          <app-spinner class="saving" />
+        }
+      </span>
+
+      @if (b.actions.length) {
+        <select
+          [id]="'button-' + b.id"
+          [disabled]="!!remapping()?.[b.id]"
+          (change)="choose(b, $event)"
+          (focus)="hover.emit(b.id)"
+          (blur)="hover.emit(null)"
+        >
+          @for (a of b.actions; track a.id; let first = $first) {
+            <option [value]="a.id" [selected]="a.id === b.action">
+              {{ a.name }}{{ first ? ' (padrão)' : '' }}
+            </option>
+          }
+        </select>
+      } @else {
+        <span class="fixed" [id]="'button-' + b.id">Não dá para trocar</span>
+      }
+    </li>
+  }
+</ul>
